@@ -1,0 +1,80 @@
+// Advanced KQL query examples
+
+// Complex filtering with multiple conditions
+Events
+| where Timestamp > ago(7d) and Severity == "Error"
+| project EventId, Message, Timestamp
+| sort by Timestamp desc
+| take 100
+
+// Aggregation with multiple metrics
+Sales
+| where Date >= startofmonth(ago(30d))
+| summarize 
+    TotalSales = sum(Amount),
+    AvgSale = avg(Amount),
+    Count = count(),
+    MaxSale = max(Amount)
+    by ProductCategory
+| sort by TotalSales desc
+
+// Join example
+Orders
+| join kind=inner (Customers) on $left.CustomerId == $right.Id
+| project OrderId, CustomerName, OrderDate, TotalAmount
+| where TotalAmount > 1000
+
+// Extend with computed columns
+Products
+| extend 
+    DiscountPrice = Price * 0.9,
+    ProfitMargin = (Price - Cost) / Price * 100
+| where ProfitMargin > 20
+| project ProductName, Price, DiscountPrice, ProfitMargin
+
+// String operations
+Users
+| extend 
+    FullName = strcat(FirstName, " ", LastName),
+    EmailDomain = substring(Email, indexof(Email, "@") + 1)
+| project FullName, Email, EmailDomain
+| where EmailDomain == "company.com"
+
+// Time-based aggregation
+Events
+| extend Hour = bin(Timestamp, 1h)
+| summarize Count = count() by Hour
+| sort by Hour asc
+
+// Multiple aggregations with grouping
+Sales
+| summarize 
+    TotalRevenue = sum(Amount),
+    OrderCount = count(),
+    UniqueCustomers = dcount(CustomerId)
+    by bin(Date, 1d), Region
+| where TotalRevenue > 10000
+| sort by Date desc, TotalRevenue desc
+
+// Conditional logic
+Orders
+| extend Status = iff(Amount > 1000, "High Value", "Standard")
+| summarize 
+    HighValueCount = countif(Status == "High Value"),
+    StandardCount = countif(Status == "Standard")
+    by Region
+
+// Distinct values
+Products
+| distinct Category, Brand
+| sort by Category, Brand
+
+// Complex nested conditions
+Events
+| where 
+    (Severity == "Error" or Severity == "Critical") and
+    Timestamp > ago(1d) and
+    not(isempty(Message))
+| project EventId, Severity, Message, Timestamp
+| take 50
+

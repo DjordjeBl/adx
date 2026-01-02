@@ -1,0 +1,324 @@
+================================================================================
+COMPREHENSIVE TEST SUITE - ADX to SQL Translator
+================================================================================
+
+TESTING VALID QUERIES
+--------------------------------------------------------------------------------
+
+[1/54] Basic - Simple Table (Complexity: 1)
+  KQL: TableName
+  SQL: SELECT * FROM TableName
+  ✓ PASSED (0.46ms)
+
+[2/54] Basic - Project Single Column (Complexity: 1)
+  KQL: TableName | project col1
+  SQL: SELECT col1 FROM TableName
+  ✓ PASSED (0.65ms)
+
+[3/54] Basic - Project Multiple Columns (Complexity: 1)
+  KQL: TableName | project col1, col2, col3
+  SQL: SELECT col1, col2, col3 FROM TableName
+  ✓ PASSED (0.07ms)
+
+[4/54] Basic - Where Simple (Complexity: 1)
+  KQL: TableName | where col1 > 100
+  SQL: SELECT * FROM TableName WHERE (col1 > 100)
+  ✓ PASSED (0.13ms)
+
+[5/54] Basic - Take/Limit (Complexity: 1)
+  KQL: TableName | take 10
+  SQL: SELECT * FROM TableName LIMIT 10
+  ✓ PASSED (0.13ms)
+
+[6/54] Basic - Distinct (Complexity: 1)
+  KQL: TableName | distinct col1
+  SQL: SELECT DISTINCT col1 FROM TableName
+  ✓ PASSED (0.09ms)
+
+[7/54] Combination - Project + Where (Complexity: 2)
+  KQL: TableName | project col1, col2 | where col1 > 100
+  SQL: SELECT col1, col2 FROM TableName WHERE (col1 > 100)
+  ✓ PASSED (0.07ms)
+
+[8/54] Combination - Project + Take (Complexity: 2)
+  KQL: TableName | project col1 | take 5
+  SQL: SELECT col1 FROM TableName LIMIT 5
+  ✓ PASSED (0.04ms)
+
+[9/54] Combination - Where + Take (Complexity: 2)
+  KQL: TableName | where col1 > 100 | take 10
+  SQL: SELECT * FROM TableName WHERE (col1 > 100) LIMIT 10
+  ✓ PASSED (0.05ms)
+
+[10/54] Combination - Project + Where + Take (Complexity: 2)
+  KQL: TableName | project col1, col2 | where col1 > 100 | take 10
+  SQL: SELECT col1, col2 FROM TableName WHERE (col1 > 100) LIMIT 10
+  ✓ PASSED (0.06ms)
+
+[11/54] Combination - Project + Sort (Complexity: 2)
+  KQL: TableName | project col1, col2 | sort by col1 desc
+  SQL: SELECT col1, col2 FROM TableName ORDER BY col1 DESC
+  ✓ PASSED (0.25ms)
+
+[12/54] Aggregation - Simple Count (Complexity: 3)
+  KQL: TableName | summarize count()
+  SQL: SELECT COUNT(*) FROM TableName
+  ✓ PASSED (0.20ms)
+
+[13/54] Aggregation - Count by Column (Complexity: 3)
+  KQL: TableName | summarize count() by col1
+  SQL: SELECT col1, COUNT(*) FROM TableName GROUP BY col1
+  ✓ PASSED (0.05ms)
+
+[14/54] Aggregation - Sum (Complexity: 3)
+  KQL: TableName | summarize sum(col1) by col2
+  SQL: SELECT col2, SUM(col1) FROM TableName GROUP BY col2
+  ✓ PASSED (0.05ms)
+
+[15/54] Aggregation - Multiple Aggregations (Complexity: 3)
+  KQL: TableName | summarize count(), sum(col1), avg(col2) by col3
+  SQL: SELECT col3, COUNT(*), SUM(col1), AVG(col2) FROM TableName GROUP BY col3
+  ✓ PASSED (0.06ms)
+
+[16/54] Aggregation - Min Max (Complexity: 3)
+  KQL: TableName | summarize min(col1), max(col2) by col3
+  SQL: SELECT col3, MIN(col1), MAX(col2) FROM TableName GROUP BY col3
+  ✓ PASSED (0.05ms)
+
+[17/54] Aggregation - With Sort (Complexity: 3)
+  KQL: TableName | summarize count() by col1 | sort by col1 desc
+  SQL: SELECT col1, COUNT(*) FROM TableName GROUP BY col1 ORDER BY col1 DESC
+  ✓ PASSED (0.05ms)
+
+[18/54] Expression - Simple Arithmetic (Complexity: 4)
+  KQL: TableName | extend total = col1 + col2
+  SQL: SELECT (col1 + col2) AS total FROM TableName
+  ✓ PASSED (0.11ms)
+
+[19/54] Expression - Complex Arithmetic (Complexity: 4)
+  KQL: TableName | extend result = col1 + col2 * 2
+  SQL: SELECT (col1 + (col2 * 2)) AS result FROM TableName
+  ✓ PASSED (0.07ms)
+
+[20/54] Expression - Division (Complexity: 4)
+  KQL: TableName | extend ratio = col1 / col2
+  SQL: SELECT (col1 / col2) AS ratio FROM TableName
+  ✓ PASSED (0.05ms)
+
+[21/54] Expression - Multiple Extends (Complexity: 4)
+  KQL: TableName | extend sum = col1 + col2, diff = col1 - col2
+  SQL: SELECT (col1 + col2) AS sum, (col1 - col2) AS diff FROM TableName
+  ✓ PASSED (0.07ms)
+
+[22/54] Expression - In Where Clause (Complexity: 4)
+  KQL: TableName | where col1 + col2 > 100
+  SQL: SELECT * FROM TableName WHERE ((col1 + col2) > 100)
+  ✓ PASSED (0.06ms)
+
+[23/54] Expression - In Project (Complexity: 4)
+  KQL: TableName | project col1, (col2 + col3) as total
+  SQL: SELECT col1, (col2 + col3) AS total FROM TableName
+  ✓ PASSED (0.06ms)
+
+[24/54] Condition - AND (Complexity: 5)
+  KQL: TableName | where col1 > 100 and col2 < 50
+  SQL: SELECT * FROM TableName WHERE ((col1 > 100) AND (col2 < 50))
+  ✓ PASSED (0.06ms)
+
+[25/54] Condition - OR (Complexity: 5)
+  KQL: TableName | where col1 == 'A' or col2 == 'B'
+  SQL: SELECT * FROM TableName WHERE ((col1 = 'A') OR (col2 = 'B'))
+  ✓ PASSED (0.06ms)
+
+[26/54] Condition - Complex AND/OR (Complexity: 5)
+  KQL: TableName | where (col1 > 100 and col2 < 50) or col3 == 'test'
+  SQL: SELECT * FROM TableName WHERE (((col1 > 100) AND (col2 < 50)) OR (col3 = 'test'))
+  ✓ PASSED (0.09ms)
+
+[27/54] Condition - Multiple Comparisons (Complexity: 5)
+  KQL: TableName | where col1 >= 10 and col1 <= 100
+  SQL: SELECT * FROM TableName WHERE ((col1 >= 10) AND (col1 <= 100))
+  ✓ PASSED (0.06ms)
+
+[28/54] Condition - Not Equal (Complexity: 5)
+  KQL: TableName | where col1 != 'value'
+  SQL: SELECT * FROM TableName WHERE (col1 != 'value')
+  ✓ PASSED (0.04ms)
+
+[29/54] Condition - String Comparison (Complexity: 5)
+  KQL: TableName | where col1 == 'test'
+  SQL: SELECT * FROM TableName WHERE (col1 = 'test')
+  ✓ PASSED (0.03ms)
+
+[30/54] Function - String Length (Complexity: 6)
+  KQL: TableName | project strlen(col1) as length
+  SQL: SELECT LENGTH(col1) AS length FROM TableName
+  ✓ PASSED (0.05ms)
+
+[31/54] Function - Lower Case (Complexity: 6)
+  KQL: TableName | project tolower(col1) as lower_col
+  SQL: SELECT LOWER(col1) AS lower_col FROM TableName
+  ✓ PASSED (0.04ms)
+
+[32/54] Function - Upper Case (Complexity: 6)
+  KQL: TableName | project toupper(col1) as upper_col
+  SQL: SELECT UPPER(col1) AS upper_col FROM TableName
+  ✓ PASSED (0.04ms)
+
+[33/54] Function - Math Abs (Complexity: 6)
+  KQL: TableName | project abs(col1) as absolute
+  SQL: SELECT ABS(col1) AS absolute FROM TableName
+  ✓ PASSED (0.04ms)
+
+[34/54] Function - Math Round (Complexity: 6)
+  KQL: TableName | project round(col1) as rounded
+  SQL: SELECT ROUND(col1) AS rounded FROM TableName
+  ✓ PASSED (0.05ms)
+
+[35/54] Function - Concat (Complexity: 6)
+  KQL: TableName | project strcat(col1, col2) as combined
+  SQL: SELECT CONCAT(col1, col2) AS combined FROM TableName
+  ✓ PASSED (0.05ms)
+
+[36/54] Pipeline - Full Query (Complexity: 7)
+  KQL: TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10
+  SQL: SELECT col1, col2 FROM TableName WHERE (col1 > 100) GROUP BY col2 ORDER BY col2 DESC LIMIT 10
+  ✓ PASSED (0.09ms)
+
+[37/54] Pipeline - With Extend (Complexity: 7)
+  KQL: TableName | extend total = col1 + col2 | project total | where total > 100
+  SQL: SELECT total FROM TableName WHERE (total > 100)
+  ✗ FAILED - Expected 'AS total' not found in SQL
+
+[38/54] Pipeline - Aggregation Pipeline (Complexity: 7)
+  KQL: TableName | where col1 > 0 | summarize sum(col2), avg(col3) by col1 | sort by col1 | take 20
+  SQL: SELECT col1, SUM(col2), AVG(col3) FROM TableName WHERE (col1 > 0) GROUP BY col1 ORDER BY col1 ASC LI...
+  ✓ PASSED (0.09ms)
+
+[39/54] Pipeline - Complex Expression (Complexity: 7)
+  KQL: TableName | extend profit = (price - cost) * quantity | project profit | where profit > 0 | sort by profit desc
+  SQL: SELECT profit FROM TableName WHERE (profit > 0) ORDER BY profit DESC
+  ✗ FAILED - Expected 'AS profit' not found in SQL
+
+[40/54] Advanced - Multiple Aggregations with Aliases (Complexity: 8)
+  KQL: TableName | summarize Total = sum(col1), Average = avg(col2), Count = count() by col3
+  ✗ FAILED - KQLParseError: Invalid function call: Total = sum(col1)
+
+[41/54] Advanced - Nested Expressions (Complexity: 8)
+  KQL: TableName | extend result = (col1 + col2) * (col3 - col4)
+  SQL: SELECT ((col1 + col2) * (col3 - col4)) AS result FROM TableName
+  ✓ PASSED (0.09ms)
+
+[42/54] Advanced - Function in Aggregation (Complexity: 8)
+  KQL: TableName | summarize sum(abs(col1)) by col2
+  SQL: SELECT col2, SUM(ABS(col1)) FROM TableName GROUP BY col2
+  ✓ PASSED (0.06ms)
+
+[43/54] Advanced - Multiple Group By (Complexity: 8)
+  KQL: TableName | summarize count() by col1, col2, col3
+  SQL: SELECT col1, col2, col3, COUNT(*) FROM TableName GROUP BY col1, col2, col3
+  ✓ PASSED (0.04ms)
+
+[44/54] Advanced - Complex Where with Functions (Complexity: 8)
+  KQL: TableName | where strlen(col1) > 10 and tolower(col2) == 'active'
+  SQL: SELECT * FROM TableName WHERE (LENGTH(col1) AND LOWER(col2))
+  ✓ PASSED (0.09ms)
+
+[45/54] Edge Case - Single Character Column (Complexity: 9)
+  KQL: TableName | project a
+  SQL: SELECT a FROM TableName
+  ✓ PASSED (0.03ms)
+
+[46/54] Edge Case - Numeric Column Names (Complexity: 9)
+  KQL: TableName | project col1, col2, col3
+  SQL: SELECT col1, col2, col3 FROM TableName
+  ✓ PASSED (0.05ms)
+
+[47/54] Edge Case - Large Number (Complexity: 9)
+  KQL: TableName | take 999999
+  SQL: SELECT * FROM TableName LIMIT 999999
+  ✓ PASSED (0.02ms)
+
+[48/54] Edge Case - Zero Take (Complexity: 9)
+  KQL: TableName | take 0
+  SQL: SELECT * FROM TableName LIMIT 0
+  ✓ PASSED (0.10ms)
+
+[49/54] Edge Case - Boolean Literal (Complexity: 9)
+  KQL: TableName | where col1 == true
+  SQL: SELECT * FROM TableName WHERE (col1 = TRUE)
+  ✓ PASSED (0.04ms)
+
+[50/54] Edge Case - Null Comparison (Complexity: 9)
+  KQL: TableName | where col1 == null
+  SQL: SELECT * FROM TableName WHERE (col1 = NULL)
+  ✓ PASSED (0.04ms)
+
+[51/54] Very Complex - Multi-level Pipeline (Complexity: 10)
+  KQL: TableName | extend calc1 = col1 * 2, calc2 = col2 / 3 | project calc1, calc2, col3 | where calc1 > calc2 | summarize sum(calc1), avg(calc2) by col3 | sort by col3 desc | take 50
+  SQL: SELECT calc1, calc2, col3 FROM TableName WHERE (calc1 > calc2) GROUP BY col3 ORDER BY col3 DESC LIMI...
+  ✓ PASSED (0.15ms)
+
+[52/54] Very Complex - Deep Nesting (Complexity: 10)
+  KQL: TableName | extend result = ((col1 + col2) * (col3 - col4)) / (col5 + 1) | project result | where result > 0 and result < 1000
+  SQL: SELECT result FROM TableName WHERE ((result > 0) AND (result < 1000))
+  ✗ FAILED - Expected 'AS result' not found in SQL
+
+[53/54] Very Complex - Multiple Functions (Complexity: 10)
+  KQL: TableName | extend len1 = strlen(col1), len2 = strlen(col2), combined = strcat(col1, col2) | project len1, len2, combined | where len1 + len2 > 20
+  SQL: SELECT len1, len2, combined FROM TableName WHERE ((len1 + len2) > 20)
+  ✗ FAILED - Expected 'AS len1' not found in SQL
+
+[54/54] Very Complex - Complex Aggregation (Complexity: 10)
+  KQL: TableName | where col1 > 0 and col2 > 0 | extend ratio = col1 / col2 | summarize sum(ratio), avg(ratio), min(ratio), max(ratio) by col3 | sort by sum(ratio) desc
+  SQL: SELECT col3, SUM(ratio), AVG(ratio), MIN(ratio), MAX(ratio) FROM TableName WHERE ((col1 > 0) AND (co...
+  ✓ PASSED (0.15ms)
+
+
+================================================================================
+TESTING INVALID QUERIES (Should Fail)
+--------------------------------------------------------------------------------
+
+[1/5] Invalid - Empty Query
+  KQL: (empty)
+  ✓ PASSED - Correctly raised KQLParseError: Missing table name | in clause: table reference
+
+[2/5] Invalid - Empty Project
+  KQL: TableName | project
+  ✓ PASSED - Correctly raised KQLParseError: Project clause requires at least one column | in clause: clause 2 | near: project
+
+[3/5] Invalid - Empty Where
+  KQL: TableName | where
+  ✓ PASSED - Correctly raised KQLParseError: Where clause requires a condition | in clause: clause 2 | near: where
+
+[4/5] Invalid - Invalid Take
+  KQL: TableName | take abc
+  ✓ PASSED - Correctly raised KQLParseError: Invalid count in take/limit clause: abc. Expected a number. | in clause: take
+
+[5/5] Invalid - Negative Take
+  KQL: TableName | take -1
+  ✓ PASSED - Correctly raised KQLParseError: Take/limit count must be non-negative, got: -1 | in clause: take
+
+
+================================================================================
+TEST SUMMARY
+================================================================================
+Total Tests: 59
+Passed: 54 (91.5%)
+Failed: 5 (8.5%)
+Warnings: 0
+
+Results by Complexity:
+  Level 1: 6/6 passed (100.0%)
+  Level 2: 5/5 passed (100.0%)
+  Level 3: 6/6 passed (100.0%)
+  Level 4: 6/6 passed (100.0%)
+  Level 5: 6/6 passed (100.0%)
+  Level 6: 6/6 passed (100.0%)
+  Level 7: 2/4 passed (50.0%)
+  Level 8: 4/5 passed (80.0%)
+  Level 9: 6/6 passed (100.0%)
+  Level 10: 2/4 passed (50.0%)
+
+================================================================================
+⚠️  5 test(s) failed

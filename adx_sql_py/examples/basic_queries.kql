@@ -1,0 +1,35 @@
+// Basic query examples
+
+// Simple select
+TableName
+| project col1, col2
+
+// With filtering
+TableName
+| project col1, col2
+| where col1 > 100
+
+// With limit
+TableName
+| project col1, col2
+| where col1 > 100
+| take 10
+
+// Aggregation
+TableName
+| summarize count() by col1
+
+// Aggregation with sorting
+TableName
+| summarize count() by col1
+| sort by col1 desc
+
+// Distinct
+TableName
+| distinct col1, col2
+
+// Extend (computed columns)
+TableName
+| extend total = col1 + col2
+| project total
+

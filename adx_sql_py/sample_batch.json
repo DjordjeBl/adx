@@ -1,0 +1,402 @@
+[
+  {
+    "id": "query_00001",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00002",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00003",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00004",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00005",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00006",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00007",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00008",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00009",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00010",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  },
+  {
+    "id": "query_00011",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00012",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00013",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00014",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00015",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00016",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00017",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00018",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00019",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00020",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  },
+  {
+    "id": "query_00021",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00022",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00023",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00024",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00025",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00026",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00027",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00028",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00029",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00030",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  },
+  {
+    "id": "query_00031",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00032",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00033",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00034",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00035",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00036",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00037",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00038",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00039",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00040",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  },
+  {
+    "id": "query_00041",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00042",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00043",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00044",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00045",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00046",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00047",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00048",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00049",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00050",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  },
+  {
+    "id": "query_00051",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00052",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00053",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00054",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00055",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00056",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00057",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00058",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00059",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00060",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  },
+  {
+    "id": "query_00061",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00062",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00063",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00064",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00065",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00066",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00067",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00068",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00069",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00070",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  },
+  {
+    "id": "query_00071",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00072",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00073",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00074",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00075",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00076",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00077",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00078",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00079",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00080",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  },
+  {
+    "id": "query_00081",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00082",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00083",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00084",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00085",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00086",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00087",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00088",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00089",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00090",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  },
+  {
+    "id": "query_00091",
+    "kql": "TableName | project col1, col2"
+  },
+  {
+    "id": "query_00092",
+    "kql": "TableName | where col1 > 100 | take 10"
+  },
+  {
+    "id": "query_00093",
+    "kql": "TableName | summarize count() by col1"
+  },
+  {
+    "id": "query_00094",
+    "kql": "TableName | extend total = col1 + col2 | project total"
+  },
+  {
+    "id": "query_00095",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | sort by col1 desc"
+  },
+  {
+    "id": "query_00096",
+    "kql": "TableName | summarize sum(col1), avg(col2) by col3"
+  },
+  {
+    "id": "query_00097",
+    "kql": "TableName | where col1 > 100 and col2 < 50"
+  },
+  {
+    "id": "query_00098",
+    "kql": "TableName | project strlen(col1) as length"
+  },
+  {
+    "id": "query_00099",
+    "kql": "TableName | extend result = (col1 + col2) * 2 | project result"
+  },
+  {
+    "id": "query_00100",
+    "kql": "TableName | project col1, col2 | where col1 > 100 | summarize count() by col2 | sort by col2 desc | take 10"
+  }
+]
